@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jhon Cultivo · Equipamiento Indoor y Horticultura</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <span class="brand-tag">Horticultura Técnica · Cultivo Indoor</span>
+      <h1 id="store-name">Jhon Cultivo</h1>
+      <p id="store-subtitle">Equipamiento técnico, sustratos, fertilizantes e iluminación LED</p>
+      <div class="hero-actions">
+        <a href="#combos" class="btn btn-primary">Ver Combos Armados</a>
+        <a id="wa-directo" href="#" target="_blank" rel="noopener" class="btn btn-outline">Consultar por WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- SECCIÓN 1: ESCALERA DE COMBOS -->
+    <section id="combos">
+      <div class="section-header">
+        <h2>Combos por Nivel</h2>
+        <p>Elegí la base que mejor se adapte a tu espacio y presupuesto, o escribinos y lo ajustamos a medida.</p>
+      </div>
+      <div id="combos-grid" class="combos-grid"></div>
+    </section>
+
+    <!-- SECCIÓN 2: CATÁLOGO DE INSUMOS -->
+    <section id="catalogo">
+      <div class="section-header">
+        <h2>Catálogo de Insumos</h2>
+        <p>Sustratos, nutrición, iluminación LED y ventilación disponibles.</p>
+      </div>
+      <div id="filtros-bar" class="filtros"></div>
+      <div id="catalogo-grid" class="catalogo-grid"></div>
+    </section>
+
+    <!-- SECCIÓN 3: GUÍA TÉCNICA DE CARPA Y LED -->
+    <section id="guia">
+      <div class="section-header">
+        <h2>Guía Rápida: Espacio, Potencia LED y Extracción</h2>
+        <p>Referencia técnica para dimensionar la luz y renovación de aire según tu carpa.</p>
+      </div>
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Medida de Carpa</th>
+              <th>LED Alta Eficiencia</th>
+              <th>LED COB / Galponeras</th>
+              <th>Extracción Recomendada</th>
+            </tr>
+          </thead>
+          <tbody id="guia-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!--
+    ==========================================================================
+    BLOQUE FUTURO (Descomentar solo cuando tengas Monotributo + INASE Cat. F)
+    ==========================================================================
+    <section id="vivero-registrado">
+      <div class="section-header">
+        <h2>Material de Propagación Registrado (INASE)</h2>
+        <p>Operador inscripto en RNCyFS · Entrega exclusiva a usuarios con REPROCANN vigente.</p>
+      </div>
+      <a href="https://t.me/TU_CANAL_TELEGRAM" target="_blank" rel="noopener" class="btn btn-primary">
+        Ver stock actualizado en Telegram
+      </a>
+    </section>
+    -->
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p id="footer-note"></p>
+    </div>
+  </footer>
+
+  <script src="productos.js"></script>
+  <script>
+    function linkWa(texto) {
+      return "https://wa.me/" + CONFIG.whatsappNumero + "?text=" + encodeURIComponent(texto);
+    }
+
+    document.getElementById("store-name").textContent = CONFIG.nombreTienda;
+    document.getElementById("store-subtitle").textContent = CONFIG.subtitulo;
+    document.getElementById("footer-note").textContent = CONFIG.notaPie;
+    document.getElementById("wa-directo").href = linkWa(
+      "Hola Jhon Cultivo! Quiero hacer una consulta sobre equipamiento indoor."
+    );
+
+    // Render Combos
+    const combosGrid = document.getElementById("combos-grid");
+    COMBOS.forEach(combo => {
+      const card = document.createElement("article");
+      card.className = "combo-card" + (combo.destacado ? " destacado" : "");
+      const itemsHtml = combo.incluye.map(item => `<li>${item}</li>`).join("");
+      card.innerHTML = `
+        <div>
+          <div class="combo-nivel">${combo.nivel}</div>
+          <h3>${combo.nombre}</h3>
+          <div class="combo-precio">${combo.precio}</div>
+          <p class="combo-desc">${combo.descripcion}</p>
+          <ul class="combo-lista">${itemsHtml}</ul>
+        </div>
+        <a href="${linkWa(combo.mensajeWa)}" target="_blank" rel="noopener" class="btn btn-primary">
+          Consultar ${combo.nombre}
+        </a>
+      `;
+      combosGrid.appendChild(card);
+    });
+
+    // Render Filtros y Catálogo
+    const categorias = ["Todos", ...new Set(CATALOGO.map(p => p.categoria))];
+    const filtrosBar = document.getElementById("filtros-bar");
+    const catalogoGrid = document.getElementById("catalogo-grid");
+
+    function renderCatalogo(catActiva) {
+      catalogoGrid.innerHTML = "";
+      const filtrados = catActiva === "Todos"
+        ? CATALOGO
+        : CATALOGO.filter(p => p.categoria === catActiva);
+
+      filtrados.forEach(prod => {
+        const card = document.createElement("article");
+        card.className = "prod-card";
+        const msg = `Hola Jhon Cultivo! Te consulto por: ${prod.nombre} (${prod.precio}).`;
+        card.innerHTML = `
+          <div>
+            <div class="prod-cat">${prod.categoria}</div>
+            <h4>${prod.nombre}</h4>
+            <p>${prod.detalle}</p>
+          </div>
+          <div class="prod-footer">
+            <span class="prod-precio">${prod.precio}</span>
+            <a href="${linkWa(msg)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Pedir</a>
+          </div>
+        `;
+        catalogoGrid.appendChild(card);
+      });
+    }
+
+    categorias.forEach((cat, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "filtro-btn" + (idx === 0 ? " activo" : "");
+      btn.textContent = cat;
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filtro-btn").forEach(b => b.classList.remove("activo"));
+        btn.classList.add("activo");
+        renderCatalogo(cat);
+      });
+      filtrosBar.appendChild(btn);
+    });
+
+    renderCatalogo("Todos");
+
+    // Render Tabla Guía
+    const guiaBody = document.getElementById("guia-body");
+    GUIA_ESPACIOS.forEach(fila => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${fila.medida}</strong></td>
+        <td>${fila.ledAlta}</td>
+        <td>${fila.ledCob}</td>
+        <td>${fila.extraccion}</td>
+      `;
+      guiaBody.appendChild(tr);
+    });
+  </script>
+</body>
+</html>
