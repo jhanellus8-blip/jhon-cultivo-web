@@ -3,7 +3,21 @@ const CONFIG = {
   subtitulo: "Equipamiento técnico, sustratos, fertilizantes e iluminación LED para cultivo indoor",
   // IMPORTANTE: Poné tu número de WhatsApp con 549 + código de área, sin signos ni espacios
   whatsappNumero: "5491100000000",
-  notaPie: "Asesoramiento técnico en horticultura indoor · Envíos y punto de retiro a coordinar"
+  notaPie: "Asesoramiento técnico en horticultura indoor · Envíos y punto de retiro a coordinar",
+  infoCompra: [
+    {
+      titulo: "Medios de Pago",
+      detalle: "Efectivo, transferencia bancaria y Mercado Pago. Consultá promociones por combo completo."
+    },
+    {
+      titulo: "Retiros y Envíos",
+      detalle: "Punto de retiro a coordinar (CABA / GBA) y envíos por mensajería o encomienda a todo el país."
+    },
+    {
+      titulo: "Asesoramiento Incluido",
+      detalle: "Te ayudamos a dimensionar luz, extracción y nutrición según las medidas reales de tu espacio."
+    }
+  ]
 };
 
 const COMBOS = [
@@ -107,27 +121,47 @@ const CATALOGO = [
 
 const GUIA_ESPACIOS = [
   {
+    id: "60x60",
     medida: "60 x 60 cm",
+    superficie: "0,36 m²",
     ledAlta: "100W – 150W reales",
     ledCob: "150W – 200W reales",
-    extraccion: "Extractor 4\" (100–150 m³/h)"
+    extraccion: "Extractor 4\" (100–150 m³/h)",
+    macetas: "4 macetas de 7L a 10L",
+    calorAlta: "+2°C a +3°C sobre ambiente",
+    calorCob: "+4°C a +6°C sobre ambiente"
   },
   {
+    id: "80x80",
     medida: "80 x 80 cm",
+    superficie: "0,64 m²",
     ledAlta: "150W – 240W reales",
     ledCob: "200W – 300W reales",
-    extraccion: "Extractor 4\" o 6\" (180–250 m³/h)"
+    extraccion: "Extractor 4\" o 6\" (180–250 m³/h)",
+    macetas: "4 a 6 macetas de 10L a 12L",
+    calorAlta: "+2°C a +4°C sobre ambiente",
+    calorCob: "+4°C a +7°C sobre ambiente"
   },
   {
+    id: "100x100",
     medida: "100 x 100 cm",
+    superficie: "1,00 m²",
     ledAlta: "240W – 320W reales",
     ledCob: "300W – 400W reales",
-    extraccion: "Extractor 6\" (250–350 m³/h)"
+    extraccion: "Extractor 6\" (250–350 m³/h)",
+    macetas: "6 a 9 macetas de 10L a 15L",
+    calorAlta: "+2°C a +4°C sobre ambiente",
+    calorCob: "+5°C a +7°C sobre ambiente"
   },
   {
+    id: "120x120",
     medida: "120 x 120 cm",
+    superficie: "1,44 m²",
     ledAlta: "320W – 480W reales",
     ledCob: "400W – 600W reales",
-    extraccion: "Turbina 6\" (350–450 m³/h)"
+    extraccion: "Turbina 6\" (350–450 m³/h)",
+    macetas: "9 a 12 macetas de 10L a 15L",
+    calorAlta: "+3°C a +4°C sobre ambiente",
+    calorCob: "+5°C a +7°C sobre ambiente"
   }
 ];

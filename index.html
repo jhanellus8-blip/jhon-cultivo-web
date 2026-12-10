@@ -4,18 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jhon Cultivo · Equipamiento Indoor y Horticultura</title>
+  <link rel="icon" type="image/png" href="logo.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
   <header>
     <div class="container">
+      <img
+        src="logo.png"
+        alt="Escudo Jhon Cultivo"
+        class="brand-logo"
+        onerror="this.style.display='none'"
+      />
       <span class="brand-tag">Horticultura Técnica · Cultivo Indoor</span>
       <h1 id="store-name">Jhon Cultivo</h1>
       <p id="store-subtitle">Equipamiento técnico, sustratos, fertilizantes e iluminación LED</p>
       <div class="hero-actions">
         <a href="#combos" class="btn btn-primary">Ver Combos Armados</a>
-        <a id="wa-directo" href="#" target="_blank" rel="noopener" class="btn btn-outline">Consultar por WhatsApp</a>
+        <a href="#configurador" class="btn btn-outline">Calcular mi Espacio</a>
       </div>
     </div>
   </header>
@@ -37,16 +44,48 @@
         <h2>Catálogo de Insumos</h2>
         <p>Sustratos, nutrición, iluminación LED y ventilación disponibles.</p>
       </div>
-      <div id="filtros-bar" class="filtros"></div>
+      <div class="catalogo-controles">
+        <input
+          type="search"
+          id="buscador-prod"
+          class="buscador-input"
+          placeholder="Buscar sustrato, LED, extractor, fertilizante..."
+        />
+        <div id="filtros-bar" class="filtros"></div>
+      </div>
       <div id="catalogo-grid" class="catalogo-grid"></div>
     </section>
 
-    <!-- SECCIÓN 3: GUÍA TÉCNICA DE CARPA Y LED -->
-    <section id="guia">
+    <!-- SECCIÓN 3: CONFIGURADOR INTERACTIVO + GUÍA TÉCNICA -->
+    <section id="configurador">
       <div class="section-header">
-        <h2>Guía Rápida: Espacio, Potencia LED y Extracción</h2>
-        <p>Referencia técnica para dimensionar la luz y renovación de aire según tu carpa.</p>
+        <h2>Armá tu Espacio Indoor</h2>
+        <p>Seleccioná las medidas de tu carpa o ambiente y el tipo de iluminación para ver lo que necesitás.</p>
       </div>
+
+      <div class="configurador-box">
+        <div class="config-controles">
+          <div class="config-grupo">
+            <label>1. Medida del espacio</label>
+            <div id="pills-medida" class="pills-grupo"></div>
+          </div>
+          <div class="config-grupo">
+            <label>2. Prioridad de equipo LED</label>
+            <div id="pills-tecnologia" class="pills-grupo">
+              <button type="button" class="pill-opcion activo" data-tec="alta">Alta Eficiencia (Bajo calor)</button>
+              <button type="button" class="pill-opcion" data-tec="cob">COB / Inicial (Económico)</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="config-resultado" class="config-resultado"></div>
+        <div class="config-cta">
+          <a id="config-wa-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary">
+            Cotizar este equipo por WhatsApp
+          </a>
+        </div>
+      </div>
+
       <div class="tabla-wrap">
         <table>
           <thead>
@@ -60,6 +99,15 @@
           <tbody id="guia-body"></tbody>
         </table>
       </div>
+    </section>
+
+    <!-- SECCIÓN 4: CÓMO COMPRAR -->
+    <section id="como-comprar">
+      <div class="section-header">
+        <h2>Cómo Comprar</h2>
+        <p>Operamos simple, directo y con asesoramiento real antes y después de tu compra.</p>
+      </div>
+      <div id="info-grid" class="info-grid"></div>
     </section>
 
     <!--
@@ -85,6 +133,11 @@
     </div>
   </footer>
 
+  <!-- Botón flotante de WhatsApp -->
+  <a id="wa-flotante" href="#" target="_blank" rel="noopener" class="wa-float" aria-label="Consultar por WhatsApp">
+    WhatsApp · Consultar
+  </a>
+
   <script src="productos.js"></script>
   <script>
     function linkWa(texto) {
@@ -94,7 +147,7 @@
     document.getElementById("store-name").textContent = CONFIG.nombreTienda;
     document.getElementById("store-subtitle").textContent = CONFIG.subtitulo;
     document.getElementById("footer-note").textContent = CONFIG.notaPie;
-    document.getElementById("wa-directo").href = linkWa(
+    document.getElementById("wa-flotante").href = linkWa(
       "Hola Jhon Cultivo! Quiero hacer una consulta sobre equipamiento indoor."
     );
 
@@ -119,16 +172,30 @@
       combosGrid.appendChild(card);
     });
 
-    // Render Filtros y Catálogo
+    // Render Filtros, Buscador y Catálogo
     const categorias = ["Todos", ...new Set(CATALOGO.map(p => p.categoria))];
     const filtrosBar = document.getElementById("filtros-bar");
     const catalogoGrid = document.getElementById("catalogo-grid");
+    const buscadorInput = document.getElementById("buscador-prod");
+    let categoriaActual = "Todos";
 
-    function renderCatalogo(catActiva) {
+    function renderCatalogo() {
+      const textoBusqueda = buscadorInput.value.trim().toLowerCase();
       catalogoGrid.innerHTML = "";
-      const filtrados = catActiva === "Todos"
-        ? CATALOGO
-        : CATALOGO.filter(p => p.categoria === catActiva);
+
+      const filtrados = CATALOGO.filter(prod => {
+        const coincideCat = categoriaActual === "Todos" || prod.categoria === categoriaActual;
+        const coincideTexto = !textoBusqueda ||
+          prod.nombre.toLowerCase().includes(textoBusqueda) ||
+          prod.detalle.toLowerCase().includes(textoBusqueda) ||
+          prod.categoria.toLowerCase().includes(textoBusqueda);
+        return coincideCat && coincideTexto;
+      });
+
+      if (filtrados.length === 0) {
+        catalogoGrid.innerHTML = `<p class="sin-resultados">No encontramos productos con ese filtro. Escribinos por WhatsApp y te confirmamos stock.</p>`;
+        return;
+      }
 
       filtrados.forEach(prod => {
         const card = document.createElement("article");
@@ -151,17 +218,80 @@
 
     categorias.forEach((cat, idx) => {
       const btn = document.createElement("button");
+      btn.type = "button";
       btn.className = "filtro-btn" + (idx === 0 ? " activo" : "");
       btn.textContent = cat;
       btn.addEventListener("click", () => {
         document.querySelectorAll(".filtro-btn").forEach(b => b.classList.remove("activo"));
         btn.classList.add("activo");
-        renderCatalogo(cat);
+        categoriaActual = cat;
+        renderCatalogo();
       });
       filtrosBar.appendChild(btn);
     });
 
-    renderCatalogo("Todos");
+    buscadorInput.addEventListener("input", renderCatalogo);
+    renderCatalogo();
+
+    // Configurador Interactivo de Espacio
+    const pillsMedida = document.getElementById("pills-medida");
+    const configResultado = document.getElementById("config-resultado");
+    const configWaBtn = document.getElementById("config-wa-btn");
+    let medidaSeleccionada = GUIA_ESPACIOS[1]; // 80x80 por defecto
+    let tecSeleccionada = "alta";
+
+    GUIA_ESPACIOS.forEach(esp => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pill-opcion" + (esp.id === medidaSeleccionada.id ? " activo" : "");
+      btn.textContent = esp.medida;
+      btn.addEventListener("click", () => {
+        pillsMedida.querySelectorAll(".pill-opcion").forEach(b => b.classList.remove("activo"));
+        btn.classList.add("activo");
+        medidaSeleccionada = esp;
+        actualizarConfigurador();
+      });
+      pillsMedida.appendChild(btn);
+    });
+
+    document.querySelectorAll("#pills-tecnologia .pill-opcion").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#pills-tecnologia .pill-opcion").forEach(b => b.classList.remove("activo"));
+        btn.classList.add("activo");
+        tecSeleccionada = btn.dataset.tec;
+        actualizarConfigurador();
+      });
+    });
+
+    function actualizarConfigurador() {
+      const potencia = tecSeleccionada === "alta" ? medidaSeleccionada.ledAlta : medidaSeleccionada.ledCob;
+      const calor = tecSeleccionada === "alta" ? medidaSeleccionada.calorAlta : medidaSeleccionada.calorCob;
+      const nombreTec = tecSeleccionada === "alta" ? "LED Alta Eficiencia" : "LED COB / Inicial";
+
+      configResultado.innerHTML = `
+        <div class="res-dato">
+          <span>Potencia LED sugerida</span>
+          <strong>${potencia}</strong>
+        </div>
+        <div class="res-dato">
+          <span>Extracción recomendada</span>
+          <strong>${medidaSeleccionada.extraccion}</strong>
+        </div>
+        <div class="res-dato">
+          <span>Capacidad orientativa</span>
+          <strong>${medidaSeleccionada.macetas}</strong>
+        </div>
+        <div class="res-dato">
+          <span>Impacto térmico aprox.</span>
+          <strong>${calor}</strong>
+        </div>
+      `;
+
+      const mensaje = `Hola Jhon Cultivo! Usé el calculador de la web para un espacio de ${medidaSeleccionada.medida} con ${nombreTec} (${potencia}). ¿Qué opciones y precios tenés?`;
+      configWaBtn.href = linkWa(mensaje);
+    }
+
+    actualizarConfigurador();
 
     // Render Tabla Guía
     const guiaBody = document.getElementById("guia-body");
@@ -174,6 +304,18 @@
         <td>${fila.extraccion}</td>
       `;
       guiaBody.appendChild(tr);
+    });
+
+    // Render Cómo Comprar
+    const infoGrid = document.getElementById("info-grid");
+    CONFIG.infoCompra.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "info-card";
+      card.innerHTML = `
+        <h3>${item.titulo}</h3>
+        <p>${item.detalle}</p>
+      `;
+      infoGrid.appendChild(card);
     });
   </script>
 </body>

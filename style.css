@@ -16,6 +16,10 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg);
@@ -29,12 +33,24 @@ body {
   padding: 0 18px;
 }
 
-/* Header */
+/* Header y Escudo */
 header {
   background: linear-gradient(180deg, #16221c 0%, var(--bg) 100%);
   border-bottom: 1px solid var(--border);
-  padding: 36px 0 32px;
+  padding: 36px 0 34px;
   text-align: center;
+}
+
+.brand-logo {
+  width: 144px;
+  height: 144px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  margin: 0 auto 16px;
+  display: block;
+  background-color: var(--surface);
 }
 
 .brand-tag {
@@ -51,7 +67,7 @@ header {
 }
 
 header h1 {
-  font-size: 2.2rem;
+  font-size: 2.25rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   margin-bottom: 8px;
@@ -60,7 +76,7 @@ header h1 {
 header p {
   color: var(--text-muted);
   max-width: 580px;
-  margin: 0 auto 20px;
+  margin: 0 auto 22px;
   font-size: 1.02rem;
 }
 
@@ -79,7 +95,7 @@ header p {
   font-weight: 600;
   text-decoration: none;
   font-size: 0.95rem;
-  transition: background 0.15s ease, transform 0.1s ease;
+  transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
   cursor: pointer;
   border: none;
 }
@@ -102,6 +118,7 @@ header p {
 
 .btn-outline:hover {
   background: var(--surface);
+  border-color: var(--accent);
 }
 
 /* Secciones */
@@ -193,12 +210,38 @@ section {
   text-align: center;
 }
 
-/* Filtros y Catálogo */
+/* Barra de búsqueda y Filtros */
+.catalogo-controles {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.buscador-input {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--text);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.buscador-input::placeholder {
+  color: var(--text-muted);
+}
+
+.buscador-input:focus {
+  border-color: var(--accent);
+}
+
 .filtros {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 20px;
 }
 
 .filtro-btn {
@@ -218,6 +261,7 @@ section {
   border-color: var(--accent);
 }
 
+/* Catálogo */
 .catalogo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -272,6 +316,92 @@ section {
   font-size: 0.84rem;
 }
 
+.sin-resultados {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  padding: 18px 0;
+}
+
+/* Configurador interactivo de indoor */
+.configurador-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 24px;
+}
+
+.config-controles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.config-grupo label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+  letter-spacing: 0.04em;
+}
+
+.pills-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill-opcion {
+  background: var(--bg);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pill-opcion.activo,
+.pill-opcion:hover {
+  background: var(--badge-bg);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.config-resultado {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  align-items: center;
+}
+
+.res-dato span {
+  display: block;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.res-dato strong {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.config-cta {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+
 /* Tabla Guía */
 .tabla-wrap {
   overflow-x: auto;
@@ -303,10 +433,61 @@ tr:last-child td {
   border-bottom: none;
 }
 
+/* Info de compra (Pagos, retiros, asesoramiento) */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.info-card h3 {
+  font-size: 1.05rem;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.info-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
 /* Footer */
 footer {
-  padding: 28px 0 40px;
+  padding: 28px 0 76px;
   text-align: center;
   color: var(--text-muted);
   font-size: 0.88rem;
+}
+
+/* Botón flotante de WhatsApp */
+.wa-float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 999;
+  background: var(--accent);
+  color: #08120c;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.wa-float:hover {
+  background: var(--accent-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
 }
