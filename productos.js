@@ -2,7 +2,7 @@ const CONFIG = {
   nombreTienda: "Jhon Cultivo",
   subtitulo: "Equipamiento técnico, sustratos, fertilizantes e iluminación LED para cultivo indoor",
   // IMPORTANTE: Poné tu número de WhatsApp con 549 + código de área, sin signos ni espacios
-  whatsappNumero: "5491100000000",
+  whatsappNumero: "5491156057401",
   notaPie: "Asesoramiento técnico en horticultura indoor · Envíos y punto de retiro a coordinar",
   infoCompra: [
     {
