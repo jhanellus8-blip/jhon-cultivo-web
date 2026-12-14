@@ -1,4 +1,4 @@
-// Generado automáticamente por Bot Gerente Jhon Cultivo (2026-12-14 15:00)
+// Generado automáticamente por Bot Gerente Jhon Cultivo (2026-12-14 15:29)
 // NO editar precios a mano aquí: se sincronizan desde Jhon_Grow_Master_DB.
 
 const CONFIG = {
