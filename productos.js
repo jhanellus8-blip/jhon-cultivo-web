@@ -1,4 +1,4 @@
-// Generado automáticamente por Bot Gerente Jhon Cultivo (2026-12-12 14:32)
+// Generado automáticamente por Bot Gerente Jhon Cultivo (2026-12-14 15:00)
 // NO editar precios a mano aquí: se sincronizan desde Jhon_Grow_Master_DB.
 
 const CONFIG = {
@@ -117,7 +117,7 @@ const CATALOGO = [
     "detalle": "Sustrato profesional liviano y aireado con turba, perlita y compost. Ideal como base versátil para riego con sales o fertilizantes líquidos.",
     "precio": "$13.600",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/sus-gm-20.jpg"
   },
   {
     "sku": "SUS-GM-80",
@@ -127,7 +127,7 @@ const CATALOGO = [
     "detalle": "Bolsa profesional de 80 litros con turba, perlita y corrector de pH. Mejor relación precio por litro para armar varios ciclos.",
     "precio": "$45.500",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/sus-gm-80.jpg"
   },
   {
     "sku": "SUS-GRS-20",
@@ -137,7 +137,7 @@ const CATALOGO = [
     "detalle": "Sustrato orgánico completo y enriquecido con enmiendas naturales para simplificar el riego durante gran parte del ciclo.",
     "precio": "$23.600",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/sus-grs-20.jpg"
   },
   {
     "sku": "SUS-GRS-50",
@@ -147,7 +147,7 @@ const CATALOGO = [
     "detalle": "Sustrato orgánico completo en formato de 50L con nutrientes de liberación gradual. Práctico para cultivos con bajo mantenimiento.",
     "precio": "$44.200",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/sus-grs-50.jpg"
   },
   {
     "sku": "ORG-AMA-150",
@@ -157,7 +157,7 @@ const CATALOGO = [
     "detalle": "Inoculante biológico en polvo con micorrizas y bacterias benéficas que expande el sistema radicular y mejora la absorción de nutrientes.",
     "precio": "$19.900",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/org-ama-150.jpg"
   },
   {
     "sku": "ORG-TRI-P20",
@@ -167,7 +167,7 @@ const CATALOGO = [
     "detalle": "Hongo benéfico en polvo seco que coloniza las raíces, protege contra patógenos de suelo y estimula el vigor inicial.",
     "precio": "$9.800",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/org-tri-p20.jpg"
   },
   {
     "sku": "ORG-SKG-50",
@@ -177,7 +177,7 @@ const CATALOGO = [
     "detalle": "Bioestimulante seco a base de extracto de algas marinas (Ascophyllum nodosum). Larga vida útil; reduce estrés y mejora brotación.",
     "precio": "$15.500",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/org-skg-50.jpg"
   },
   {
     "sku": "ORG-SHA-100",
@@ -187,7 +187,7 @@ const CATALOGO = [
     "detalle": "Bioestimulante líquido concentrado que favorece la formación de sitios florales, vigor y respuesta metabólica en transición.",
     "precio": "$14.000",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/org-sha-100.jpg"
   },
   {
     "sku": "ORG-MEL-250",
@@ -197,7 +197,7 @@ const CATALOGO = [
     "detalle": "Fuente natural de carbohidratos simples y minerales que alimenta la microbiología del sustrato y potencia aroma y sabor.",
     "precio": "$6.000",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/org-mel-250.jpg"
   },
   {
     "sku": "ORG-AZU-100",
@@ -207,7 +207,7 @@ const CATALOGO = [
     "detalle": "Melaza y carbohidratos deshidratados en polvo de fácil conservación. Aporta energía directa al suelo vivo durante el engorde.",
     "precio": "$8.800",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/org-azu-100.jpg"
   },
   {
     "sku": "SAL-FDG-125",
@@ -217,7 +217,7 @@ const CATALOGO = [
     "detalle": "Fertilizante mineral hidrosoluble en polvo de alta concentración para crecimiento vigoroso, tallos firmes y plantas madre. Larga duración.",
     "precio": "$45.200",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/sal-fdg-125.jpg"
   },
   {
     "sku": "SAL-FDH-125",
@@ -227,7 +227,7 @@ const CATALOGO = [
     "detalle": "Fórmula mineral todo-en-uno más popular para variedades de floración media (8-10 semanas). Precisa, económica por litro y fácil de guardar.",
     "precio": "$45.200",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/sal-fdh-125.jpg"
   },
   {
     "sku": "SAL-FDS-125",
@@ -237,7 +237,7 @@ const CATALOGO = [
     "detalle": "Fertilizante mineral en polvo diseñado para plantas de floración rápida (hasta 8 semanas) y ciclos cortos. Máxima solubilidad.",
     "precio": "$45.200",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/sal-fds-125.jpg"
   },
   {
     "sku": "PLA-IMI-30",
@@ -247,7 +247,7 @@ const CATALOGO = [
     "detalle": "Insecticida sistémico a base de imidacloprid para control efectivo de trips, pulgones y mosca blanca en etapa vegetativa.",
     "precio": "$11.200",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/pla-imi-30.jpg"
   },
   {
     "sku": "PLA-FNG-30",
@@ -257,7 +257,7 @@ const CATALOGO = [
     "detalle": "Fungicida sistémico de amplio espectro para frenar ataques de oídio y hongos foliares cuando los preventivos no alcanzan.",
     "precio": "$8.700",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/pla-fng-30.jpg"
   },
   {
     "sku": "PLA-JPO-250",
@@ -267,7 +267,7 @@ const CATALOGO = [
     "detalle": "Preventivo ecológico de contacto que limpia hojas y ayuda a mantener a raya plagas blandas sin dejar residuos tóxicos.",
     "precio": "$3.000",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/pla-jpo-250.jpg"
   },
   {
     "sku": "PLA-TRC-01",
@@ -277,7 +277,7 @@ const CATALOGO = [
     "detalle": "Lámina adhesiva de color atrayente para detectar y reducir mosca del sustrato, trips y otros insectos voladores sin químicos.",
     "precio": "$4.300",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/pla-trc-01.jpg"
   },
   {
     "sku": "MAC-GEO-10",
@@ -287,7 +287,7 @@ const CATALOGO = [
     "detalle": "Maceta de tela respirable de 10 litros lavable y reutilizable. Favorece la autopoda radicular y evita exceso de calor en raíces.",
     "precio": "$3.800",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/mac-geo-10.jpg"
   },
   {
     "sku": "MAC-GEO-15",
@@ -297,7 +297,7 @@ const CATALOGO = [
     "detalle": "Maceta geotextil respirable de 15 litros para mayor desarrollo radicular en ciclos intermedios o carpas medianas.",
     "precio": "$4.500",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/mac-geo-15.jpg"
   },
   {
     "sku": "MAC-GEO-20",
@@ -307,7 +307,7 @@ const CATALOGO = [
     "detalle": "Maceta geotextil de 20 litros pensada para plantas grandes en indoor amplio o cultivo exterior con excelente drenaje.",
     "precio": "$5.500",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/mac-geo-20.jpg"
   },
   {
     "sku": "MAC-BOL-10",
@@ -317,7 +317,7 @@ const CATALOGO = [
     "detalle": "Bolsa de cultivo soplada económica de 10 litros con orificios de drenaje. Liviana, práctica y fácil de almacenar.",
     "precio": "$800",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/mac-bol-10.jpg"
   },
   {
     "sku": "MAC-BOL-15",
@@ -327,7 +327,7 @@ const CATALOGO = [
     "detalle": "Bolsa de cultivo soplada económica de 15 litros resistente y con buen drenaje para interior o exterior.",
     "precio": "$1.000",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/mac-bol-15.jpg"
   },
   {
     "sku": "ACC-TIJ-CUR",
@@ -337,7 +337,7 @@ const CATALOGO = [
     "detalle": "Tijera de punta curva de acero inoxidable para acceder cómodo entre ramas y hacer manicura fina sin cansar la mano.",
     "precio": "$5.800",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/acc-tij-cur.jpg"
   },
   {
     "sku": "ACC-TIJ-REC",
@@ -347,7 +347,7 @@ const CATALOGO = [
     "detalle": "Tijera de punta recta precisa para podas de formación, defoliación liviana y cortes limpios en brotes.",
     "precio": "$5.800",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/acc-tij-rec.jpg"
   },
   {
     "sku": "HW-COL-BUJ",
@@ -357,7 +357,7 @@ const CATALOGO = [
     "detalle": "Extractor/intractor axial de 4 pulgadas (120x120 mm) a buje, opción económica para renovar aire en carpas chicas.",
     "precio": "$20.300",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/hw-col-buj.jpg"
   },
   {
     "sku": "HW-COL-RUL",
@@ -367,7 +367,7 @@ const CATALOGO = [
     "detalle": "Extractor/intractor axial de 4 pulgadas (120x120 mm) montado a rulemán: más silencioso y con mayor vida útil para uso 24/7.",
     "precio": "$25.200",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/hw-col-rul.jpg"
   },
   {
     "sku": "HW-TIM-MEC",
@@ -377,7 +377,7 @@ const CATALOGO = [
     "detalle": "Temporizador analógico enchufable clásico y confiable para automatizar el encendido y apagado de la iluminación indoor.",
     "precio": "$16.500",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/hw-tim-mec.jpg"
   },
   {
     "sku": "MED-PH-AUT",
@@ -387,7 +387,7 @@ const CATALOGO = [
     "detalle": "Peachímetro digital de bolsillo con autocalibración. Herramienta clave para evitar bloqueos de nutrientes, especialmente con sales.",
     "precio": "$10.500",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/med-ph-aut.jpg"
   },
   {
     "sku": "MED-TER-01",
@@ -397,7 +397,7 @@ const CATALOGO = [
     "detalle": "Mide temperatura y humedad relativa dentro de la carpa o espacio de secado para prevenir estrés térmico y hongos.",
     "precio": "$13.200",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/med-ter-01.jpg"
   },
   {
     "sku": "ACC-POL-64",
@@ -407,7 +407,7 @@ const CATALOGO = [
     "detalle": "Set de poleas con traba automática (hasta 64 kg el par) para regular la altura del panel LED o filtro en segundos.",
     "precio": "$2.400",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/acc-pol-64.jpg"
   },
   {
     "sku": "ACC-SCR-60",
@@ -417,7 +417,7 @@ const CATALOGO = [
     "detalle": "Malla elástica de tutorado para técnica SCROG en carpas de 60x60 cm. Ayuda a emparejar la copa y aprovechar mejor la luz.",
     "precio": "$9.900",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/acc-scr-60.jpg"
   },
   {
     "sku": "ACC-SCR-80",
@@ -427,7 +427,7 @@ const CATALOGO = [
     "detalle": "Malla elástica de tutorado para técnica SCROG en carpas de 80x80 cm. Optimiza distribución de ramas y soporte en floración.",
     "precio": "$10.500",
     "disponibilidad": "Consultar stock",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/acc-scr-80.jpg"
   },
   {
     "sku": "CRP-CNL-60",
@@ -437,7 +437,7 @@ const CATALOGO = [
     "detalle": "A pedido (seña 50%). Carpa indoor 60x60x160 cm con interior reflectivo, estructura metálica y mangas de ventilación. Compacta y rendidora.",
     "precio": "$188.400",
     "disponibilidad": "A pedido (seña 50%)",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/crp-cnl-60.jpg"
   },
   {
     "sku": "CRP-CNL-80",
@@ -447,7 +447,7 @@ const CATALOGO = [
     "detalle": "A pedido (seña 50%). Carpa indoor 80x80x180 cm con interior de alta reflectividad y 20 cm extra de altura para trabajar más cómodo.",
     "precio": "$259.700",
     "disponibilidad": "A pedido (seña 50%)",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/crp-cnl-80.jpg"
   },
   {
     "sku": "LED-ZIO-100",
@@ -457,7 +457,7 @@ const CATALOGO = [
     "detalle": "A pedido (seña 50%). Panel LED económico de 100W para armar un primer indoor funcional en espacios chicos de 60x60 cm.",
     "precio": "$121.600",
     "disponibilidad": "A pedido (seña 50%)",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/led-zio-100.jpg"
   },
   {
     "sku": "LED-ZIO-200",
@@ -467,7 +467,7 @@ const CATALOGO = [
     "detalle": "A pedido (seña 50%). Panel LED de 200W con mayor potencia para cubrir con holgura 60x60 cm o dar arranque económico a 80x80 cm.",
     "precio": "$182.600",
     "disponibilidad": "A pedido (seña 50%)",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/led-zio-200.jpg"
   },
   {
     "sku": "LED-GTQ-150",
@@ -477,7 +477,7 @@ const CATALOGO = [
     "detalle": "A pedido (seña 50%). Panel LED Quantum Board de 150W de alta eficiencia, espectro completo y menor emisión de calor que tecnología COB.",
     "precio": "$426.700",
     "disponibilidad": "A pedido (seña 50%)",
-    "imagen": ""
+    "imagen": "https://jhanellus8-blip.github.io/jhon-cultivo-web/img/productos/led-gtq-150.jpg"
   }
 ];
 
