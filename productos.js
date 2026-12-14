@@ -1,10 +1,10 @@
-// Generado automáticamente por Bot Gerente Jhon Cultivo (2026-12-14 15:29)
+// Generado automáticamente por Bot Gerente Jhon Cultivo (2026-12-14 15:54)
 // NO editar precios a mano aquí: se sincronizan desde Jhon_Grow_Master_DB.
 
 const CONFIG = {
   "nombreTienda": "Jhon Cultivo",
   "subtitulo": "Equipamiento técnico, sustratos, fertilizantes e iluminación LED para cultivo indoor",
-  "whatsappNumero": "5491156057401",
+  "whatsappNumero": "5491136898578",
   "notaPie": "Jhon Cultivo · Loma Hermosa, Buenos Aires · Entregas y retiros miércoles y sábados con coordinación previa",
   "infoCompra": [
     {
