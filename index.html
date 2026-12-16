@@ -164,6 +164,7 @@
     COMBOS.forEach(combo => {
       const card = document.createElement("article");
       card.className = "combo-card" + (combo.destacado ? " destacado" : "");
+      if (combo.id) card.dataset.sku = combo.id;
       const itemsHtml = combo.incluye.map(item => `<li>${item}</li>`).join("");
       card.innerHTML = `
         <div>
@@ -208,6 +209,7 @@
       filtrados.forEach(prod => {
         const card = document.createElement("article");
         card.className = "prod-card";
+        if (prod.sku) card.dataset.sku = prod.sku;
         const msg = `Hola Jhon Cultivo! Te consulto por: ${prod.nombre} (${prod.precio}).`;
         const imgHtml = prod.imagen
           ? `<div class="prod-img-wrap"><img class="prod-img" src="${prod.imagen}" alt="${prod.nombre}" loading="lazy" onerror="this.parentElement.style.display='none'" /></div>`
@@ -330,5 +332,6 @@
       infoGrid.appendChild(card);
     });
   </script>
+  <script src="analytics.js" defer></script>
 </body>
 </html>
