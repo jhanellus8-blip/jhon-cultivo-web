@@ -1,6 +1,6 @@
 // Analítica liviana sin cookies para Jhon Cultivo (GitHub Pages -> Render -> Google Sheets)
-// 1. Pegá la URL pública de tu servicio en Render antes de subirlo a jhon-cultivo-web:
-const RENDER_WEB_EVENT_URL = "https://TU-SERVICIO.onrender.com/web-evento";
+// Conectado directamente al backend en Render:
+const RENDER_WEB_EVENT_URL = "https://jhon-grow-bot.onrender.com/web-evento";
 
 (function () {
   "use strict";
