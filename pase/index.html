@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Informativa REPROCANN | Jhon Cultivo</title>
+  <style>
+    :root {
+      --primary: #0072bb;       /* Azul institucional salud pública */
+      --primary-dark: #00558f;
+      --accent: #0097a7;        /* Celeste / Verde agua amigable */
+      --success: #16803d;       /* Verde WhatsApp / CTA */
+      --success-hover: #116630;
+      --bg: #f4f7fa;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --soft-blue: #e6f2fa;
+      --soft-green: #e8f5ee;
+      --soft-amber: #fff8e6;
+      --amber-border: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #ffffff;
+      padding: 28px 20px 36px;
+      text-align: center;
+      border-bottom: 4px solid var(--primary-dark);
+    }
+
+    .brand-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    header p {
+      font-size: 15px;
+      max-width: 600px;
+      margin: 0 auto;
+      opacity: 0.95;
+    }
+
+    main {
+      max-width: 680px;
+      margin: -20px auto 0;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .card h2 {
+      font-size: 18px;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid var(--soft-blue);
+      padding-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .card ul, .card ol {
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .card li {
+      margin-bottom: 8px;
+    }
+
+    .steps {
+      list-style: none;
+      padding-left: 0 !important;
+      counter-reset: step;
+    }
+
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 38px;
+      margin-bottom: 12px;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 26px;
+      height: 26px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .notice {
+      background: var(--soft-amber);
+      border-left: 4px solid var(--amber-border);
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      color: #78350f;
+      margin-top: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .mini-box {
+      background: var(--soft-blue);
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13.5px;
+    }
+
+    .mini-box strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    details {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+
+    details[open] {
+      background: #ffffff;
+      border-color: var(--accent);
+    }
+
+    summary {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--primary-dark);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 18px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      margin-top: 8px;
+      margin-bottom: 0;
+      font-size: 14px;
+    }
+
+    .benefit-banner {
+      background: var(--soft-green);
+      border: 1px solid #bbf7d0;
+      border-left: 5px solid var(--success);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: #14532d;
+    }
+
+    .cta-card {
+      text-align: center;
+      background: #ffffff;
+      border: 2px solid var(--primary);
+    }
+
+    .cta-card h2 {
+      justify-content: center;
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 6px;
+    }
+
+    .btn-wa {
+      display: inline-block;
+      width: 100%;
+      max-width: 380px;
+      background: var(--success);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 15px 20px;
+      border-radius: 12px;
+      margin-top: 10px;
+      box-shadow: 0 6px 14px rgba(22, 128, 61, 0.25);
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-wa:hover {
+      background: var(--success-hover);
+      transform: translateY(-1px);
+    }
+
+    .lead-tag {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #64748b;
+      font-family: monospace;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 20px;
+      padding: 0 16px;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="brand-tag">Información Oficial y Orientación · Código RED10</span>
+    <h1>Guía Básica del REPROCANN</h1>
+    <p>Todo lo que necesitás saber sobre requisitos, pasos y reglas antes de iniciar tu consulta médica de derivación.</p>
+  </header>
+
+  <main>
+
+    <!-- 1. Qué es -->
+    <section class="card">
+      <h2>1. ¿Qué es el REPROCANN?</h2>
+      <p>
+        El <strong>Registro del Programa de Cannabis (REPROCANN)</strong> es una base de datos oficial del Ministerio de Salud de la Nación que permite a las personas con indicación médica acceder de forma autorizada y legal al cultivo controlado o provisión de cannabis con fines medicinales, terapéuticos y/o paliativos.
+      </p>
+      <p>
+        Una vez aprobada la solicitud por el organismo oficial, el titular recibe una credencial/certificado digital con vigencia temporal (sujeto a renovación según la normativa vigente).
+      </p>
+    </section>
+
+    <!-- 2. Qué necesitás -->
+    <section class="card">
+      <h2>2. ¿Qué necesitás para inscribirte?</h2>
+      <ul>
+        <li><strong>Documento Nacional de Identidad (DNI)</strong> vigente y mayor de edad (o representante legal en caso de menores).</li>
+        <li><strong>Usuario en la app / portal Mi Argentina</strong> (con identidad validada) para iniciar y seguir el trámite.</li>
+        <li><strong>Correo electrónico y teléfono</strong> activos.</li>
+        <li><strong>Consulta e indicación médica:</strong> un profesional matriculado inscripto en el programa que evalúe tu caso, complete el formulario correspondiente y te entregue el <strong>código de vinculación</strong>.</li>
+      </ul>
+      <div class="notice">
+        <strong>Importante:</strong> No te presentes sin antes revisar tus datos en Mi Argentina. Tener el correo confirmado agiliza mucho el trámite.
+      </div>
+    </section>
+
+    <!-- 3. Paso a paso -->
+    <section class="card">
+      <h2>3. ¿Cómo es el paso a paso del trámite?</h2>
+      <ol class="steps">
+        <li><strong>Consulta médica:</strong> coordinás un turno con el médico habilitado para que evalúe tu situación clínica y determine si corresponde la indicación.</li>
+        <li><strong>Vinculación:</strong> el profesional genera un <em>código de vinculación</em> en el sistema oficial y te lo envía.</li>
+        <li><strong>Carga en el sistema:</strong> ingresás a REPROCANN con tu cuenta de <em>Mi Argentina</em>, elegís tu perfil (paciente / autocultivo o cultivo solidario) y cargás ese código.</li>
+        <li><strong>Revisión oficial:</strong> el Ministerio de Salud evalúa la solicitud. El estado se sigue desde la misma plataforma hasta su aprobación.</li>
+      </ol>
+    </section>
+
+    <!-- 4. Reglas básicas -->
+    <section class="card">
+      <h2>4. Reglas básicas y categorías</h2>
+      <p>Las modalidades y límites exactos dependen de la resolución vigente del Ministerio de Salud al momento de tu aprobación. A modo de orientación general:</p>
+      <div class="grid-2">
+        <div class="mini-box">
+          <strong>Autocultivo</strong>
+          Para quienes cultivan en su propio domicilio para uso personal terapéutico, respetando los topes de plantas en floración y metros cuadrados permitidos por la normativa.
+        </div>
+        <div class="mini-box">
+          <strong>Cultivador solidario / ONG</strong>
+          Para quienes no pueden cultivar y vinculan su permiso a un tercero o institución autorizada e inscripta en el registro.
+        </div>
+      </div>
+      <div class="notice">
+        <strong>Aviso:</strong> La sola consulta médica o carga del formulario no reemplaza la autorización final emitida por el Estado. Conservá siempre tu certificado vigente en el celular.
+      </div>
+    </section>
+
+    <!-- 5. Preguntas frecuentes -->
+    <section class="card">
+      <h2>5. Preguntas Frecuentes</h2>
+
+      <details>
+        <summary>¿La consulta médica garantiza que me aprueben el trámite?</summary>
+        <p>No. El profesional evalúa tu caso y emite la indicación si corresponde médicamente. La aprobación final depende exclusivamente de la revisión del Ministerio de Salud de la Nación.</p>
+      </details>
+
+      <details>
+        <summary>¿Cuánto tarda en salir la aprobación?</summary>
+        <p>Los plazos varían según la demanda y las auditorías del organismo oficial. Durante la consulta el médico te orienta sobre el estado actual de los tiempos.</p>
+      </details>
+
+      <details>
+        <summary>¿Tengo que estar registrado en Mi Argentina antes de escribir?</summary>
+        <p>No es obligatorio para hacer la primera consulta, pero sí vas a necesitar tener la cuenta activa para completar la vinculación una vez que el médico te dé el código.</p>
+      </details>
+
+      <details>
+        <summary>¿Cómo funciona el beneficio en Jhon Cultivo?</summary>
+        <p>Al completar tu trámite con el código <strong>RED10</strong>, contás con un <strong>8% de descuento</strong> en tu primera compra en la tienda que supere el mínimo y cumpla las condiciones vigentes.</p>
+      </details>
+    </section>
+
+    <!-- 6. CTA final al Doc -->
+    <section class="card cta-card">
+      <div class="benefit-banner">
+        <strong>Beneficio de la Red:</strong> guardá tu código <strong>RED10</strong>. Una vez completado el trámite, obtenés un <strong>8% de descuento</strong> en tu primera compra que supere las reglas vigentes de la tienda.
+      </div>
+      <h2>¿Ya leíste todo y querés coordinar turno?</h2>
+      <p>Escribile directo al doctor para consultar disponibilidad y evacuar tus dudas médicas.</p>
+
+      <a id="cta-wa" class="btn-wa" href="#">Contactar al Doc por WhatsApp</a>
+
+      <div class="lead-tag">Código de pase: <span id="lead-id-display">generando...</span></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Página de orientación informativa de <strong>Jhon Cultivo</strong>. No realizamos diagnósticos ni prometemos resultados médicos.</p>
+    <p>Solo se registra tu código de pase para seguimiento de atención. <a href="/privacidad.html">Política de Privacidad</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      const WA_NUMBER_GUILLE = "5491140700251";
+      // Si tu backend en Render corre en otro dominio, reemplazá esta URL:
+      const TRACK_ENDPOINT = "/api/pase/event";
+
+      const params = new URLSearchParams(window.location.search);
+      const ref = params.get("ref") || "john_cultivo";
+      const code = params.get("code") || "RED10";
+      const src = params.get("src") || "qr_farmacia";
+
+      function buildLeadId() {
+        const saved = sessionStorage.getItem("jc_lead_id");
+        if (saved) return saved;
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        const rand = String(Math.floor(1000 + Math.random() * 9000));
+        const id = `JC-${yyyy}${mm}${dd}-${rand}`;
+        sessionStorage.setItem("jc_lead_id", id);
+        return id;
+      }
+
+      const leadId = buildLeadId();
+      document.getElementById("lead-id-display").textContent = leadId;
+
+      function sendStage(stage) {
+        const payload = {
+          lead_id: leadId,
+          ref,
+          code,
+          src,
+          stage,
+          ts: new Date().toISOString()
+        };
+        if (typeof gtag === "function") {
+          gtag("event", "pase_funnel", payload);
+        }
+        try {
+          navigator.sendBeacon(
+            TRACK_ENDPOINT,
+            new Blob([JSON.stringify(payload)], { type: "application/json" })
+          );
+        } catch (e) {
+          fetch(TRACK_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            keepalive: true
+          }).catch(() => {});
+        }
+      }
+
+      // 1) Registrar escaneo / apertura de la guía
+      sendStage("escaneo_o_clic");
+
+      // 2) Link precargado hacia Guille
+      const msg = `Hola Guille, leí la guía de REPROCANN en Jhon Cultivo y vengo con el código ${code} (ID ${leadId}). Quisiera consultar para coordinar un turno.`;
+      const waUrl = `https://wa.me/${WA_NUMBER_GUILLE}?text=${encodeURIComponent(msg)}`;
+      const cta = document.getElementById("cta-wa");
+      cta.href = waUrl;
+
+      // 3) Registrar clic en el botón del Doc
+      cta.addEventListener("click", function () {
+        sendStage("inicio_chat_guille");
+      });
+    })();
+  </script>
+
+</body>
+</html>
